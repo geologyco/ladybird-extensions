@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom Keymap</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+    body {
+      max-width: 26rem;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      font: 1rem/1.5 system-ui;
+    }
+    h1 {
+      font-size: 1.4rem;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0.75rem 0;
+    }
+    input {
+      width: 14rem;
+      padding: 0.4rem;
+      font: inherit;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Custom Keymap</h1>
+  <p>Click a shortcut, then press the new keys. If nothing changes, the browser or your desktop already uses them.</p>
+  <label>Back <input id="back" readonly></label>
+  <label>Forward <input id="forward" readonly></label>
+  <output></output>
+  <script src="keys.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
