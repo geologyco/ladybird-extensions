@@ -11,8 +11,9 @@ In Ladybird:
 
 1. Download [custom-keymap.zip](https://github.com/geologyco/custom-keymap/releases/latest/download/custom-keymap.zip).
 2. In `about:settings`, under Advanced, turn on **Allow unsigned extensions**.
-3. In `about:extensions`, choose **Install or update from file…** and pick the zip.
-4. Choose **Options** next to Custom Keymap to set your keys.
+3. In `about:extensions`, choose **Install or update from file…**, pick the zip and confirm.
+4. Reload the websites that you already have open. The keys do nothing there until then.
+5. Choose **Options** next to Custom Keymap to set your keys.
 
 Firefox only installs extensions that Mozilla has signed, which this one is not yet. You can try it until Firefox closes:
 in `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…** and pick the zip.
