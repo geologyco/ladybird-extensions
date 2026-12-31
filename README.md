@@ -9,7 +9,7 @@ the new keys. Open tabs follow right away.
 
 In Ladybird:
 
-1. Download [custom-keymap.zip](https://github.com/geologyco/custom-keymap/releases/latest/download/custom-keymap.zip).
+1. Download [custom-keymap.zip](https://github.com/geologyco/ladybird-keymap-extension/releases/latest/download/custom-keymap.zip).
 2. In `about:settings`, under Advanced, turn on **Allow unsigned extensions**.
 3. In `about:extensions`, choose **Install or update from file…**, pick the zip and confirm.
 4. Reload the websites that you already have open. The keys do nothing there until then.
