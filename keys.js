@@ -5,14 +5,18 @@ const defaults = navigator.platform.startsWith("Mac")
   ? { back: "", forward: "" }
   : { back: "Super+Left", forward: "Super+Right" };
 
-// The pressed keys as text, such as "Ctrl+Shift+H".
-function shortcutOf(event) {
-  const key = event.key === " " ? "Space" : event.key.replace("Arrow", "");
+const isFunctionKey = (key) => /^F([1-9]|1\d|2[0-4])$/i.test(key);
+
+// Use the same spelling and modifier order for typing, recording and matching.
+function shortcutOf({ key, ctrlKey, altKey, shiftKey, metaKey }) {
+  if (!key || (!ctrlKey && !altKey && !metaKey && !isFunctionKey(key))) return "";
+  if (["Control", "Alt", "Shift", "Meta", "AltGraph", "OS", "Dead", "Unidentified", "Process"].includes(key)) return "";
+  key = key === " " ? "Space" : key.replace(/^Arrow/, "");
   return [
-    event.ctrlKey && "Ctrl",
-    event.altKey && "Alt",
-    event.shiftKey && "Shift",
-    event.metaKey && "Super",
+    ctrlKey && "Ctrl",
+    altKey && "Alt",
+    shiftKey && "Shift",
+    metaKey && "Super",
     key.length === 1 ? key.toUpperCase() : key,
   ].filter(Boolean).join("+");
 }

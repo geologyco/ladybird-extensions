@@ -2,40 +2,116 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Custom Keymap</title>
   <style>
     :root {
       color-scheme: light dark;
+      --line: color-mix(in srgb, CanvasText 22%, Canvas);
+      --accent: light-dark(#3055ba, #adc3ff);
     }
     body {
-      max-width: 26rem;
-      margin: 3rem auto;
-      padding: 0 1rem;
+      max-width: 35rem;
+      margin: 4rem auto;
+      padding: 0 1.25rem;
       font: 1rem/1.5 system-ui;
     }
     h1 {
-      font-size: 1.4rem;
+      font-size: 1.6rem;
+      margin: 0 0 .4rem;
+    }
+    p {
+      margin: 0 0 1.25rem;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+    .row, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem;
+      margin: .85rem 0;
     }
     label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0.75rem 0;
+      width: 5rem;
+      font-weight: 600;
+    }
+    input, button {
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      font: inherit;
+      padding: .55rem .85rem;
     }
     input {
-      width: 14rem;
-      padding: 0.4rem;
-      font: inherit;
-      text-align: center;
+      flex: 1;
+      min-width: 8rem;
+      font-family: ui-monospace, monospace;
+    }
+    button {
+      cursor: pointer;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .actions {
+      justify-content: space-between;
+      margin-top: 1.5rem;
+    }
+    button[type=submit], button[aria-pressed=true] {
+      background: var(--accent);
+      border-color: transparent;
+      color: Canvas;
+      font-weight: 600;
+    }
+    output {
+      display: block;
+      min-height: 1.5em;
+      color: var(--accent);
+    }
+    aside {
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+      font-size: .92rem;
+    }
+    @media (max-width: 31rem) {
+      body { margin-top: 1.5rem; }
+      label { width: 100%; }
     }
   </style>
 </head>
 <body>
   <h1>Custom Keymap</h1>
-  <p>Click a shortcut, then press the new keys. If nothing changes, the browser or your desktop already uses them.</p>
-  <label>Back <input id="back" readonly></label>
-  <label>Forward <input id="forward" readonly></label>
-  <output></output>
+  <p>Choose <strong>Record</strong> and press your keys, or type a shortcut like <kbd>Alt+H</kbd>.
+    Use Ctrl, Alt or Super with another key, or a function key. <strong>Clear</strong> turns a shortcut off.</p>
+  <form autocomplete="off">
+    <fieldset disabled>
+      <div class="row">
+        <label for="back">Back</label>
+        <input id="back" placeholder="Off" spellcheck="false">
+        <button type="button" class="record" aria-label="Record Back shortcut" aria-pressed="false">Record</button>
+        <button type="button" class="clear" aria-label="Clear Back shortcut">Clear</button>
+      </div>
+      <div class="row">
+        <label for="forward">Forward</label>
+        <input id="forward" placeholder="Off" spellcheck="false">
+        <button type="button" class="record" aria-label="Record Forward shortcut" aria-pressed="false">Record</button>
+        <button type="button" class="clear" aria-label="Clear Forward shortcut">Clear</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="reset">Restore defaults</button>
+        <button type="submit">Save changes</button>
+      </div>
+    </fieldset>
+    <output aria-live="polite"></output>
+  </form>
+  <aside>Shortcuts work on websites, not in the address bar or on the browser’s own pages. Your desktop or browser may
+    reserve some keys.</aside>
   <script src="keys.js"></script>
   <script src="options.js"></script>
 </body>
